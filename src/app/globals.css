@@ -1,0 +1,111 @@
+/*
+ * NASH MOB: design tokens ("Lineup").
+ *
+ * Roxo #500473 é cor de MASSA (painéis, botões, áreas), com texto branco (13:1).
+ * Lilás #c768f3 é o roxo legível sobre o preto (6,4:1): dados em destaque, foco, trajetórias.
+ * Cores de lado (T/CT) existem só para dados, nunca como decoração.
+ */
+@import "tailwindcss";
+@source "../";
+
+:root {
+  --nash-accent: #500473;
+  --nash-accent-hover: #63078e;
+  --nash-accent-ink: #ffffff;
+  --nash-accent-fg: #c768f3;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-void: #050507;
+  --color-base: #0a0a0d;
+  --color-surface: #14151a;
+  --color-raised: #1b1c22;
+  --color-overlay: #23252d;
+  --color-line: #1e2027;
+  --color-line-strong: #2e313a;
+
+  --color-fg: #f1f1f4;
+  --color-fg-muted: #a6a8b3;
+  --color-fg-subtle: #6c6f7b;
+
+  --color-accent: var(--nash-accent);
+  --color-accent-hover: var(--nash-accent-hover);
+  --color-accent-ink: var(--nash-accent-ink);
+  --color-accent-fg: var(--nash-accent-fg);
+  --color-plum: #2a0a3d; /* fundo de painéis roxos profundos */
+
+  --color-team-t: #c9a24a;
+  --color-team-ct: #6e8fd8;
+  --color-success: #4cc38a;
+  --color-danger: #f0526a;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 12px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-fg);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Números de estatística: algarismos tabulares para alinhar colunas (sem fonte mono). */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Voz de placar: Archivo condensada e pesada para nomes, placares e números grandes. */
+@utility display {
+  font-stretch: 62%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+
+/* Rótulo discreto em caixa normal. Use só quando o rótulo informa algo. */
+@utility label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-fg-subtle);
+}
+
+/* Tipografia de textos longos (Markdown: Sobre e notícias). */
+.prose-nash { color: var(--color-fg-muted); line-height: 1.8; font-size: 1.0625rem; }
+.prose-nash > * + * { margin-top: 1.25em; }
+.prose-nash h2 { color: var(--color-fg); font-size: 1.5rem; font-weight: 600; margin-top: 2em; }
+.prose-nash h3 { color: var(--color-fg); font-size: 1.2rem; font-weight: 600; margin-top: 1.6em; }
+.prose-nash a { color: var(--color-accent-fg); text-decoration: underline; text-underline-offset: 3px; }
+.prose-nash strong { color: var(--color-fg); }
+.prose-nash ul { list-style: disc; padding-left: 1.25em; }
+.prose-nash ol { list-style: decimal; padding-left: 1.25em; }
+.prose-nash blockquote { border-left: 2px solid var(--color-accent-fg); padding-left: 1em; color: var(--color-fg); }
+.prose-nash img { border-radius: 8px; border: 1px solid var(--color-line); }
