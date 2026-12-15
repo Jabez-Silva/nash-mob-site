@@ -99,7 +99,9 @@
 }
 
 /* Tipografia de textos longos (Markdown: Sobre e notícias). */
-.prose-nash { color: var(--color-fg-muted); line-height: 1.8; font-size: 1.0625rem; }
+.prose-nash { color: var(--color-fg-muted); line-height: 1.8; font-size: 1.0625rem; overflow-wrap: anywhere; }
+/* Títulos e nomes vêm do conteúdo: uma palavra longa sem espaço quebra em vez de vazar da tela. */
+h1, h2, h3, .display { overflow-wrap: anywhere; }
 .prose-nash > * + * { margin-top: 1.25em; }
 .prose-nash h2 { color: var(--color-fg); font-size: 1.5rem; font-weight: 600; margin-top: 2em; }
 .prose-nash h3 { color: var(--color-fg); font-size: 1.2rem; font-weight: 600; margin-top: 1.6em; }
@@ -109,3 +111,15 @@
 .prose-nash ol { list-style: decimal; padding-left: 1.25em; }
 .prose-nash blockquote { border-left: 2px solid var(--color-accent-fg); padding-left: 1em; color: var(--color-fg); }
 .prose-nash img { border-radius: 8px; border: 1px solid var(--color-line); }
+
+.prose-nash table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.prose-nash th { text-align: left; color: var(--color-fg); font-weight: 600; background: var(--color-surface); }
+.prose-nash th, .prose-nash td { padding: 0.6em 0.9em; border-bottom: 1px solid var(--color-line); }
+.prose-nash tr:last-child td { border-bottom: 0; }
+.prose-nash code { font-size: 0.9em; background: var(--color-raised); padding: 0.1em 0.35em; border-radius: 4px; color: var(--color-fg); }
+.prose-nash pre { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 8px; padding: 1em; overflow-x: auto; }
+.prose-nash pre code { background: none; padding: 0; }
+.prose-nash li + li { margin-top: 0.35em; }
+.prose-nash hr { border-color: var(--color-line); margin: 2.5em 0; }
+/* Blocos de citação viram "Dica" visual (uso: > **Dica:** texto). */
+.prose-nash blockquote { background: color-mix(in oklab, var(--color-accent) 22%, transparent); border-left: 3px solid var(--color-accent-fg); border-radius: 0 8px 8px 0; padding: 0.9em 1.1em; color: var(--color-fg); }

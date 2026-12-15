@@ -33,7 +33,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
       <div className="relative aspect-[3/4] overflow-hidden rounded-lg border border-line bg-surface">
         {foto ? <img src={foto} alt={j.nick} className="h-full w-full object-cover" /> : null}
       </div>
-      <div className="flex flex-col gap-8">
+      <div className="flex min-w-0 flex-col gap-8">
         <Link href="/jogadores/" className="text-[13px] text-fg-subtle hover:text-fg">
           {j.time}
         </Link>
@@ -43,7 +43,9 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
             {j.pais ? `, ${j.pais}` : ""}
             {j.numero != null ? `, #${j.numero}` : ""}
           </span>
-          <h1 className="display text-7xl uppercase md:text-8xl">{j.nick}</h1>
+          <h1 className="display text-6xl uppercase [overflow-wrap:anywhere] sm:text-7xl md:text-8xl">
+            {j.nick}
+          </h1>
           {j.mostrarNome && j.nome ? <p className="text-fg-muted">{j.nome}</p> : null}
         </header>
         {j.bio ? (

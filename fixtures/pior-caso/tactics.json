@@ -1,0 +1,5 @@
+[
+ { "slug": "a", "mapa": "de_mirage", "titulo": "Smoke da janela pelo T spawn com jump-throw a partir do canto da parede ao lado da caixa", "lado": "t", "utilitaria": "smoke", "arremesso": { "x": 0, "y": 1 }, "impacto": { "x": 1, "y": 0 } },
+ { "slug": "b", "mapa": "de_mirage", "titulo": "Ok!", "lado": "ct", "utilitaria": "flash", "arremesso": { "x": 0.5, "y": 0.5 }, "impacto": { "x": 0.5, "y": 0.5 } },
+ { "slug": "c", "mapa": "de_mirage", "titulo": "Molotov", "lado": "any", "utilitaria": "molotov", "arremesso": { "x": 0.95, "y": 0.95 }, "impacto": { "x": 0.9, "y": 0.92 }, "imagens": { "posicao": "https://picsum.photos/seed/alta/300/1600" } }
+]

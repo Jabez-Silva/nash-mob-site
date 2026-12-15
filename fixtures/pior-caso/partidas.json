@@ -1,0 +1,6 @@
+[
+ { "id": "p1", "data": "2026-12-31 23:30", "adversario": "Konstantin Oberhauser-Wettstein Esports Academy", "competicao": "Copa Regional Sul-Sudeste de Counter-Strike 2 — Fase de Grupos (Chave B)", "status": "agendada" },
+ { "id": "p2", "data": "2026-12-01", "adversario": "Benachrichtigungseinstellungen", "competicao": "Liga", "mapa": "de_ancient", "placarNos": 22, "placarEles": 20, "status": "encerrada" },
+ { "id": "p3", "data": "2026-11-20", "adversario": "J", "mapa": "de_dust2", "placarNos": 0, "placarEles": 13, "status": "encerrada" },
+ { "id": "p4", "data": "2026-11-10", "adversario": "Time sem placar", "status": "encerrada" }
+]

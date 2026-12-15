@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
+import { JsonLd } from "@/components/json-ld";
 import { asset } from "@/lib/asset";
 import { getNoticias, PLACEHOLDER, staticParams } from "@/lib/content";
 import { formatDate } from "@/lib/dates";
@@ -42,6 +43,17 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const capa = asset(n.capa);
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-10 px-6 py-20">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "NewsArticle",
+          headline: n.titulo,
+          description: n.resumo ?? undefined,
+          datePublished: n.data.slice(0, 10),
+          inLanguage: "pt-BR",
+          author: { "@type": "Organization", name: "NASH MOB" },
+        }}
+      />
       <header className="flex flex-col gap-4">
         <time className="label" dateTime={n.data}>
           {formatDate(n.data)}

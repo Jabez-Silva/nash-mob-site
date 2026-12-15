@@ -15,3 +15,13 @@ pnpm install
 pnpm dev        # http://localhost:3200
 pnpm build      # gera o site estático em out/
 ```
+
+### Teste com o pior caso
+
+`fixtures/pior-caso/` tem conteúdo fictício e extremo (nomes longos, campos faltando, imagens panorâmicas). Gere o site com ele depois de mexer no layout e confira a 320px:
+
+```bash
+CONTENT_DIR=fixtures/pior-caso pnpm build
+```
+
+Esse conteúdo nunca é publicado: o deploy usa sempre `content/`.

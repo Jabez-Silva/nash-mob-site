@@ -2,7 +2,8 @@ import Link from "next/link";
 import { LineupRadar } from "@/components/lineup-radar";
 import { PlayerCard } from "@/components/player-card";
 import { PostCard } from "@/components/post-card";
-import { getElenco, getNoticias, getPartidas, getSite } from "@/lib/content";
+import { TutorialCard } from "@/components/tutorial-card";
+import { getElenco, getNoticias, getPartidas, getSite, getTutoriais } from "@/lib/content";
 import { formatDate, formatShort } from "@/lib/dates";
 import { mapLabel } from "@/lib/maps";
 
@@ -11,6 +12,9 @@ export default function HomePage() {
   const elenco = getElenco();
   const partidas = getPartidas();
   const noticias = getNoticias().slice(0, 3);
+  const tutoriais = getTutoriais()
+    .filter((t) => t.nivel === "iniciante")
+    .slice(0, 3);
   const principal = elenco.times.find((t) => t.tipo === "principal")?.nome;
   const lineup = elenco.jogadores.filter((j) => j.time === principal).slice(0, 5);
   const proxima = [...partidas].reverse().find((p) => p.status !== "encerrada");
@@ -125,6 +129,25 @@ export default function HomePage() {
         </section>
       ) : null}
 
+      {tutoriais.length ? (
+        <section className="mx-auto max-w-7xl px-6 pt-24">
+          <div className="mb-8 flex items-end justify-between gap-6">
+            <div className="flex flex-col gap-2">
+              <h2 className="display text-5xl uppercase">Tutoriais</h2>
+              <p className="text-sm text-fg-muted">Por onde começar a evoluir no CS2.</p>
+            </div>
+            <Link href="/tutoriais/" className="text-sm text-fg-muted hover:text-accent-fg">
+              Todos os guias
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {tutoriais.map((t) => (
+              <TutorialCard key={t.slug} t={t} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section className="mx-auto max-w-7xl px-6 py-24">
         <h2 className="display mb-10 text-5xl uppercase">A organização</h2>
         <dl className="grid gap-x-12 border-t border-line md:grid-cols-2">
@@ -132,7 +155,7 @@ export default function HomePage() {
             ["Time competitivo", "Elenco, partidas e conquistas da NASH em um só lugar."],
             ["Tactics", "Lineups de smoke, flash e molotov, com posição, mira e resultado."],
             ["Comunidade", "Um lugar para quem joga Counter-Strike 2 junto com a organização."],
-            ["Desenvolvimento", "Acompanhamento de jogadores e observação de novos talentos."],
+            ["Tutoriais", "Guias de fundamentos, utilitárias, funções e jogo em equipe."],
           ].map(([t, d]) => (
             <div key={t} className="flex flex-col gap-2 border-b border-line py-6">
               <dt className="text-lg font-semibold">

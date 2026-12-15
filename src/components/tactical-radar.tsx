@@ -34,7 +34,6 @@ export function TacticalRadar({
       )}
     >
       {imageUrl ? (
-         
         <img
           src={imageUrl}
           alt=""
@@ -55,7 +54,12 @@ export function TacticalRadar({
         {lineups.map((l) => {
           const active = activeId === l.id;
           const g = (
-            <g key={l.id} opacity={l.dim ? 0.25 : 1} className="transition-opacity">
+            <g
+              key={l.id}
+              data-lineup={l.href ? undefined : l.id}
+              opacity={l.dim ? 0.25 : 1}
+              className="transition-opacity"
+            >
               <title>{l.label}</title>
               <path
                 d={l.path}
@@ -89,6 +93,7 @@ export function TacticalRadar({
           return l.href ? (
             <a
               key={l.id}
+              data-lineup={l.id}
               href={l.href}
               aria-label={l.label}
               className="focus:outline-none [&:focus-visible_circle]:stroke-[#c768f3]"

@@ -33,7 +33,7 @@ export function PlayerCard({ j }: { j: Jogador }) {
           {j.funcao ? FUNCAO_LABEL[j.funcao] : "Jogador"}
           {j.pais ? `, ${j.pais}` : ""}
         </span>
-        <span className="display text-4xl uppercase">{j.nick}</span>
+        <span className="display text-4xl uppercase [overflow-wrap:anywhere]">{j.nick}</span>
       </div>
     </Link>
   );

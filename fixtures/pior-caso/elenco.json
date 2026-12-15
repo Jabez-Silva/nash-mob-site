@@ -1,0 +1,9 @@
+{ "times": [{ "nome": "NASH MOB", "tipo": "principal" }, { "nome": "NASH MOB Academy Feminina Sub-21", "tipo": "academy" }],
+  "jogadores": [
+    { "slug": "wisniewska", "nick": "Wiśniewska-Kowalczyk", "nome": "Aleksandra Wiśniewska-Kowalczyk", "mostrarNome": true, "funcao": "analista", "pais": "PL", "numero": 99, "time": "NASH MOB", "bio": "Analista." },
+    { "slug": "jo", "nick": "J", "funcao": "igl", "time": "NASH MOB" },
+    { "slug": "benachrichtigung", "nick": "Benachrichtigungseinst", "funcao": "suporte", "pais": "DE", "numero": 0, "time": "NASH MOB", "foto": "https://picsum.photos/seed/panorama/1600/300" },
+    { "slug": "dang", "nick": "Đặng Thị Ngọc Hân", "nome": "Đặng Thị Ngọc Hân", "mostrarNome": true, "funcao": "entry", "pais": "VN", "time": "NASH MOB", "bio": "Linha um\nLinha dois\n\n<script>alert(1)</script> **negrito literal?**" },
+    { "slug": "noor", "nick": "نور الهدى", "funcao": "awper", "pais": "EG", "numero": 11, "time": "NASH MOB" },
+    { "slug": "academy-1", "nick": "Christopher_Montgomery", "funcao": "rifler", "time": "NASH MOB Academy Feminina Sub-21" }
+  ] }

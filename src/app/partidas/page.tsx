@@ -23,7 +23,7 @@ export default function MatchesPage() {
                 key={p.id}
                 className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
               >
-                <span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">
                   {p.time ?? "NASH MOB"} <span className="text-fg-subtle">vs</span> {p.adversario}
                   {p.competicao ? (
                     <span className="block text-xs text-fg-subtle">{p.competicao}</span>
@@ -52,12 +52,12 @@ export default function MatchesPage() {
               return (
                 <li
                   key={p.id}
-                  className="grid grid-cols-[1fr_auto] items-center gap-4 px-5 py-4 md:grid-cols-[130px_1fr_110px_90px]"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 md:grid-cols-[130px_minmax(0,1fr)_110px_90px]"
                 >
                   <span className="hidden text-xs text-fg-subtle md:block">
                     {formatShort(p.data)}
                   </span>
-                  <span className="flex flex-col">
+                  <span className="flex min-w-0 flex-col [overflow-wrap:anywhere]">
                     <span>
                       {p.time ?? "NASH MOB"} <span className="text-fg-subtle">vs</span>{" "}
                       {p.adversario}
@@ -65,6 +65,10 @@ export default function MatchesPage() {
                     {p.competicao ? (
                       <span className="text-xs text-fg-subtle">{p.competicao}</span>
                     ) : null}
+                    <span className="text-xs text-fg-subtle md:hidden">
+                      {formatShort(p.data)}
+                      {p.mapa ? `, ${mapLabel(p.mapa)}` : ""}
+                    </span>
                   </span>
                   <span className="hidden text-sm text-fg-muted md:block">
                     {p.mapa ? mapLabel(p.mapa) : ""}

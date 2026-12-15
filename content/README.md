@@ -103,6 +103,38 @@ capa: imagens/noticias/capa.jpg
 Texto da notícia em **Markdown**.
 ```
 
+## tutoriais/: um guia por arquivo
+
+Crie um arquivo `.md` em `content/tutoriais/`. O nome do arquivo vira o endereço: `comunicacao-calls.md` abre em `/tutoriais/comunicacao-calls/`.
+
+```markdown
+---
+titulo: "Comunicação: calls curtas e úteis"
+resumo: De 10 a 300 caracteres. Aparece no card e no Google.
+categoria: equipe
+nivel: iniciante
+ordem: 10
+data: 2026-12-14
+mapa: de_mirage
+capa: imagens/capa-calls.jpg
+video: https://youtu.be/XXXXXXXXXXX
+lineups: ["smoke-janela"]
+rascunho: false
+---
+
+Texto em **Markdown**. Cada título com `##` entra no sumário da página.
+
+> **Dica:** um bloco de citação vira um destaque.
+```
+
+- **Obrigatórios:** `titulo`, `resumo`, `categoria` e `data`. O resto é opcional.
+- **categoria:** `fundamentos`, `utilitarias`, `mapas`, `funcoes`, `equipe` ou `treino`.
+- **nivel:** `iniciante`, `intermediario` ou `avancado`.
+- **ordem:** posição dentro da categoria; o menor número vem primeiro.
+- **lineups:** o `slug` de lineups do `tactics.json`, que aparecem no fim do guia.
+- **rascunho: true** deixa o guia fora do site.
+- Se o título ou o resumo tiver dois-pontos (`:`), coloque-o entre aspas.
+
 ## tactics.json: lineups públicos
 
 ```json
@@ -128,3 +160,7 @@ Texto da notícia em **Markdown**.
 - `lado`: `t`, `ct` ou `any`. `utilitaria`: `smoke`, `flash`, `molotov`, `he` ou `decoy`.
 - `tecnica`: `stand`, `jump_throw`, `run_throw`, `walk_throw`, `crouch`, `right_click`, `left_right_click` ou `run_jump_throw`.
 - Imagem do radar (opcional): `public/imagens/radares/de_mirage.png`.
+
+## Imagens
+
+Envie os arquivos para `public/imagens/` e use o caminho `imagens/nome.jpg`. Se o arquivo não existir, a publicação é interrompida e a aba **Actions** mostra qual campo está errado.

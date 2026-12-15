@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Wordmark } from "@/components/wordmark";
+import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { getSite } from "@/lib/content";
 import { archivo } from "./fonts";
@@ -35,8 +36,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={archivo.variable}>
       <body className="flex min-h-dvh flex-col bg-void">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
+        >
+          Pular para o conteúdo
+        </a>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "SportsOrganization",
+            name: "NASH MOB",
+            sport: "Counter-Strike 2",
+            url: SITE_URL,
+            ...(site.email ? { email: site.email } : {}),
+            ...(socials.length ? { sameAs: socials.map(([, href]) => href) } : {}),
+          }}
+        />
         <SiteHeader discord={site.redes.discord ?? null} />
-        <main className="flex-1">{children}</main>
+        <main id="conteudo" className="flex-1">
+          {children}
+        </main>
         <footer className="border-t border-line/70">
           <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-[1fr_auto]">
             <div className="flex flex-col gap-3">
